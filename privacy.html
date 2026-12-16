@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1C1814">
+    <title>Privacy Policy — ButterChurnPuzzle</title>
+    <meta name="description" content="Privacy policy for ButterChurnPuzzle. The App Store label names usage data for tracking and usage data plus advertising data linked to you for third-party advertising.">
+    <style>
+        :root {
+            --butter: #e6b325;
+            --butter-deep: #c48a12;
+            --foam: #fffaf1;
+            --milk: #f6edd9;
+            --cream: #f3e2bc;
+            --amber: #a86b24;
+            --wood: #6e4524;
+            --wood-deep: #3e2916;
+            --obsidian: #1c1814;
+            --vein: #2a241c;
+            --ink: #241c14;
+            --muted: #6d5a46;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Segoe UI", "Gill Sans", sans-serif;
+            color: var(--ink);
+            background-color: #efe2c6;
+            background-image:
+                linear-gradient(180deg, rgba(255, 250, 241, 0.55), rgba(255, 250, 241, 0) 180px),
+                repeating-linear-gradient(
+                    180deg,
+                    #f7edd8 0 22px,
+                    #f3e4c4 22px 23px,
+                    #efe0b8 23px 52px,
+                    #e7d3a2 52px 53px
+                );
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        ::selection { background: var(--butter); color: var(--obsidian); }
+
+        svg { display: block; }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--butter);
+            color: var(--obsidian);
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(28, 24, 20, 0.96);
+            border-bottom: 1px solid rgba(230, 179, 37, 0.55);
+        }
+
+        .nav {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foam);
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+            font-weight: 700;
+            min-width: 0;
+        }
+
+        .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+        .brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex: 0 0 auto;
+        }
+
+        .nav-links a { color: #f3e6c8; text-decoration: none; }
+        .nav-links a:hover { color: var(--butter); }
+        .nav-links a[aria-current="page"] { color: var(--butter); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: var(--butter);
+            color: var(--obsidian);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn:hover { background: #f0c44a; }
+        .nav .btn { padding: 8px 14px; font-size: 0.88rem; }
+
+        .wrap { max-width: 980px; margin: 0 auto; padding: 36px 22px 64px; }
+
+        .mast {
+            max-width: 40rem;
+            margin-bottom: 22px;
+        }
+
+        .kicker {
+            color: var(--amber);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1, h2 {
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            color: var(--obsidian);
+            margin-bottom: 12px;
+        }
+
+        .deck { color: var(--wood-deep); font-size: 1.05rem; }
+
+        .dated {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 4px 0;
+            border-top: 1px solid rgba(28, 24, 20, 0.25);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .label {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr 1fr;
+            background: var(--obsidian);
+            color: var(--foam);
+            border-radius: 22px;
+            overflow: hidden;
+            margin: 22px 0 18px;
+        }
+
+        .label div { padding: 16px 16px 18px; }
+        .label div + div { border-left: 1px solid rgba(230, 179, 37, 0.28); }
+        .label span {
+            display: block;
+            color: var(--butter);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .label strong { display: block; font-weight: 600; font-size: 0.98rem; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .toc {
+            position: sticky;
+            top: 84px;
+            display: grid;
+            gap: 7px;
+            padding-top: 6px;
+        }
+
+        .toc a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 700;
+            border-left: 2px solid rgba(28, 24, 20, 0.15);
+            padding-left: 10px;
+        }
+
+        .toc a:hover { color: var(--obsidian); border-left-color: var(--butter-deep); }
+
+        .policy {
+            background: var(--foam);
+            border-radius: 28px;
+            padding: 8px 28px 12px;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+            box-shadow: 0 18px 40px rgba(62, 41, 22, 0.06);
+        }
+
+        .policy section {
+            padding: 22px 0 20px;
+            border-top: 1px solid rgba(28, 24, 20, 0.1);
+        }
+
+        .policy section:first-child { border-top: 0; }
+
+        h2 { font-size: 1.55rem; margin-bottom: 8px; }
+
+        .policy p { color: #4e4034; margin-bottom: 10px; }
+        .policy p:last-child { margin-bottom: 0; }
+        .policy a { color: var(--wood); font-weight: 700; }
+        .policy code { font-family: "Avenir Next", "Segoe UI", sans-serif; font-weight: 700; font-size: 0.95em; }
+        .policy ul { margin: 0 0 10px 1.1rem; color: #4e4034; }
+        .policy li { margin: 4px 0; }
+        .policy strong { color: var(--ink); }
+
+        .end {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .end a.back {
+            color: var(--obsidian);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid var(--obsidian);
+        }
+
+        footer {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        footer a { color: var(--ink); text-decoration: none; }
+        footer a:hover { border-bottom: 1px solid var(--ink); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--butter);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .layout { grid-template-columns: minmax(0, 1fr); }
+            .toc { position: static; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+            .label { grid-template-columns: 1fr; }
+            .label div + div { border-left: 0; border-top: 1px solid rgba(230, 179, 37, 0.28); }
+            .nav-links .quiet { display: none; }
+            .wrap, .nav, footer { padding-left: 16px; padding-right: 16px; }
+            .policy { padding: 6px 16px 10px; }
+            .brand { font-size: 0.92rem; flex: 1 1 auto; }
+            .brand svg { width: 36px; height: 36px; }
+            .nav .btn { padding: 7px 10px; font-size: 0.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#policy">Skip to policy</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#1C1814"/>
+                    <rect x="29" y="7" width="6" height="18" rx="2" fill="#F3D78A"/>
+                    <rect x="24" y="5" width="16" height="6" rx="2" fill="#E6B325"/>
+                    <path d="M16 26h32l-3 20a10 10 0 0 1-10 8H29a10 10 0 0 1-10-8z" fill="#C9842A"/>
+                    <path d="M20 36h24" stroke="#3E2916" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                    <path d="M22 44c6 4 12-4 20 1" fill="none" stroke="#1C1814" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>ButterChurnPuzzle</span>
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="index.html#craft">The craft</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <header class="mast">
+            <p class="kicker">Privacy Policy</p>
+            <h1>Advertising, usage data, and this game.</h1>
+            <p class="deck">This policy covers ButterChurnPuzzle and the two static pages published with it. It follows the privacy details the developer supplied to Apple for the App Store listing, including third-party advertising.</p>
+            <p class="dated">Effective 16 December 2026</p>
+        </header>
+
+        <div class="label" aria-label="Practices named on the App Store listing">
+            <div>
+                <span>Listing</span>
+                <strong>Contains advertising. Free casual game, rated 4+.</strong>
+            </div>
+            <div>
+                <span>Used to track you</span>
+                <strong>Usage data, across other companies’ apps and websites.</strong>
+            </div>
+            <div>
+                <span>Linked to you</span>
+                <strong>Usage data and advertising data, for third-party advertising.</strong>
+            </div>
+        </div>
+
+        <div class="layout">
+            <nav class="toc" aria-label="Sections">
+                <a href="#scope">Scope</a>
+                <a href="#ads">Advertising</a>
+                <a href="#track">Tracking</a>
+                <a href="#linked">Linked data</a>
+                <a href="#partners">Partners</a>
+                <a href="#choices">Your choices</a>
+                <a href="#families">Families</a>
+                <a href="#apple">Apple</a>
+                <a href="#pages">These pages</a>
+                <a href="#keep">Retention</a>
+                <a href="#rights">Requests</a>
+                <a href="#updates">Updates</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <article class="policy" id="policy">
+                <section id="scope">
+                    <h2>Who and what this covers</h2>
+                    <p>ButterChurnPuzzle is a free casual puzzle for iPhone and iPad. The play described on the store page is timed churning, folding, and layered cream finished as a veined block. This policy is about information around that app and around this small site. It is not a policy for any other game.</p>
+                    <p>The App Store listing names Ahmed Saeed as the seller and prints the copyright notice © Ahmed Saeed 2026. That is the publisher identity used here. These pages do not add a personal email address, a street address, or a personal website.</p>
+                    <p>Apple says the privacy details on the product page are the developer’s indication and that Apple has not verified them. If the label on the version installed on your device ever differs from this page, treat the label for that build as the statement Apple is showing, and expect this page to be corrected to match.</p>
+                </section>
+
+                <section id="ads">
+                    <h2>The free download includes ads</h2>
+                    <p>The listing marks ButterChurnPuzzle as containing advertising. Ads help fund a game that is free to download. They are part of the product described here, not an optional note added later.</p>
+                    <p>Third-party advertising is the purpose Apple’s label gives for data linked to you. In practice, that means ad partners may use the categories below to choose an ad, cap how often an ad appears, measure whether it was served, and — where tracking is allowed — recognize activity across apps and websites owned by other companies.</p>
+                    <p>This policy does not describe a publisher shop, a subscription, or a player account inside the pages you are reading. Purchases, refunds, and downloads are handled by Apple if they happen at all. The current listing shows a price of Free.</p>
+                </section>
+
+                <section id="track">
+                    <h2>Usage data that may track you</h2>
+                    <p>Under “Data Used to Track You,” the listing names <strong>Usage Data</strong>. Apple uses that heading for data that may track you across apps and websites owned by other companies.</p>
+                    <p>Usage data in this context is data about activity around the app, such as how an advertising feature is used, rather than a diary of each fold in a puzzle that this website receives. The listing does not name contact information, precise location, photos, or health data under tracking. It does name usage data, and that is enough for the tracking statement Apple displays.</p>
+                    <p>Tracking of this kind is tied to Apple’s permission prompt on iOS. See “Your choices” below. Refusing permission is a refusal of tracking across other companies’ apps and websites. It does not, by itself, remove every advertisement from a game the store marks as containing ads.</p>
+                </section>
+
+                <section id="linked">
+                    <h2>Data that may be linked to you</h2>
+                    <p>Under “Data Linked to You,” the listing names two categories, both for <strong>Third-Party Advertising</strong>:</p>
+                    <ul>
+                        <li><strong>Usage Data</strong> — activity related to the app and its advertising, as that category is used on Apple’s label.</li>
+                        <li><strong>Advertising Data</strong> — information used to deliver or measure ads, which can include an advertising identifier when the system allows it.</li>
+                    </ul>
+                    <p>“Linked to you” is Apple’s phrase for data that may be collected and associated with your identity. It is a different line from tracking, even when the same category appears in both places. Usage data is named in both. Advertising data is named on the linked-data line for third-party advertising.</p>
+                    <p>The label does not list a name, an email address, a phone number, or a gameplay account. Do not send those to anyone who contacts you about this game. This site has no form that asks for them.</p>
+                </section>
+
+                <section id="partners">
+                    <h2>Who can receive advertising data</h2>
+                    <p>The publisher does not claim that every advertisement is served from a server run for ButterChurnPuzzle alone. Third-party advertising means other companies take part in delivery and measurement.</p>
+                    <p>The <code>app-ads.txt</code> file published with these pages authorizes sellers for this title. It lists <strong>google.com</strong> and <strong>pangleglobal.com</strong> as direct sellers. It also lists other advertising companies as resellers. A direct entry authorizes that seller. A reseller entry authorizes an intermediary to resell inventory. The file is an authorization list. It is not a complete inventory of every software library inside every build of the app, and it is not a player profile.</p>
+                    <p>Partners in that advertising chain may process the categories on the label — usage data and advertising data — for the advertising purposes above. Their own privacy notices describe their further uses, retention, and any later sharing. This page does not rewrite those notices.</p>
+                    <p>Where the GDPR or a similar law applies, tracking and personalized advertising that require consent are used when that consent is given, including through Apple’s tracking prompt. Advertising measurement that the law allows without that prompt stays within the usage and advertising data described on the label. The purpose is to support a free game with third-party ads and to know whether those ads were delivered.</p>
+                </section>
+
+                <section id="choices">
+                    <h2>Choices on the device</h2>
+                    <p>The controls that actually change tracking and personalized ads sit on the Apple device, not on this website.</p>
+                    <ul>
+                        <li>When iOS shows the App Tracking Transparency prompt, you can refuse to allow tracking.</li>
+                        <li>You can review tracking permission later in Settings, under Privacy &amp; Security, then Tracking.</li>
+                        <li>Apple also provides settings that limit personalized advertising on its platforms.</li>
+                        <li>Deleting ButterChurnPuzzle removes the installed copy. An advertising partner’s earlier record, and any Apple backup, are not erased by that delete alone.</li>
+                    </ul>
+                    <p>There is no account on these pages to log out of, export, or close. A request to the publisher will not reset an Apple ID and should never include an Apple ID password.</p>
+                </section>
+
+                <section id="families">
+                    <h2>Children, ads, and a 4+ rating</h2>
+                    <p>Apple rates ButterChurnPuzzle 4+ and the same listing says the game contains advertising. The privacy label adds tracking of usage data and links usage data and advertising data to the user for third-party advertising. Families should read those lines together. A young age rating does not mean the free game is presented here as ad-free.</p>
+                    <p>The label does not name contact details, precise location, or an email field. These pages do not ask a child to register, to give a birthday, or to enter a parent’s address. Advertising can still appear, and the tracking prompt is still an Apple system prompt when the app requests permission to track.</p>
+                    <p>A parent who does not want that on a child’s device can refuse tracking, use Screen Time and content restrictions, turn off personalized ads where Apple allows it, or not install the game. Deleting the app is the way to remove this install. This page cannot switch ads off inside a copy that is already running.</p>
+                </section>
+
+                <section id="apple">
+                    <h2>Apple’s own processing</h2>
+                    <p>Download, update, and reinstall go through the App Store. Apple processes the Apple ID, receipts, and device records under Apple’s privacy policy. Questions about a charge, a refund, or a missing install go to Apple. The listing used for this policy shows the game as free.</p>
+                    <p>If the device is backed up, Apple may include app data stored on the device in that backup. The publisher does not read iCloud backups from these pages. Apple may process App Store and backup data in countries other than yours, including the United States. Advertising partners may do the same when they process usage data or advertising data for the purposes on the label.</p>
+                    <p>The listing also names iPod touch, Mac with Apple silicon, and Apple Vision, and it says the app is designed for iPad and is not verified for macOS. Privacy prompts can differ by system. The label on the store page for the version you install is the one that applies to that install.</p>
+                </section>
+
+                <section id="pages">
+                    <h2>What these web pages do</h2>
+                    <p>The introduction and this policy are static files. They do not include a comment form, a newsletter field, an account, or a script that uploads a puzzle session. Opening them in a browser does not send a churn, a fold, or a score to the publisher.</p>
+                    <p>The host that serves the files may record an ordinary server log: for example the address of the browser, the time, and the file requested. That log is about the visit to these pages. It is not a feed of gameplay from the app. The <code>app-ads.txt</code> file is the advertising seller list described above.</p>
+                </section>
+
+                <section id="keep">
+                    <h2>How long information is kept</h2>
+                    <p>These pages do not run a player account, so they do not store an account profile to retain or delete. Usage data and advertising data handled by advertising partners stay with those partners for the period their own policies set for ad delivery, measurement, and, where allowed, tracking.</p>
+                    <p>Anything the app stores only on the device is removed with the app in the ordinary way when you delete it, except where an Apple backup still holds a copy. Partner records created before the delete, and Apple’s record of the download, follow the partner’s policy and Apple’s policy.</p>
+                </section>
+
+                <section id="rights">
+                    <h2>Privacy requests</h2>
+                    <p>Depending on where you live, privacy law may give you the right to access personal data, to correct it, to delete it, to opt out of the sale or sharing of personal information for cross-context advertising, to appeal a denial, or to lodge a complaint with a regulator. The categories this game’s label actually names are usage data and advertising data for third-party advertising and tracking.</p>
+                    <p>Those categories are largely handled by advertising partners and by Apple, not in an account you can open on this website. The device settings in “Your choices” are the direct way to refuse tracking and to limit personalized ads. A publisher request cannot erase an Apple backup or rewrite a partner’s independent policy. It can be used to ask about this text and about the practices the listing attributes to the publisher.</p>
+                    <p>If a law requires a stated basis, the basis for the advertising described here is consent where consent is required, and the funding and measurement of a free ad-supported game where another lawful basis applies to that narrower measurement. This page does not claim a basis for data categories the App Store label does not list.</p>
+                </section>
+
+                <section id="updates">
+                    <h2>When this policy changes</h2>
+                    <p>This text is dated 16 December 2026. It replaces any earlier privacy page at this address that described a different game. If a later build changes advertising, tracking, or the data categories sent to partners, this page will be replaced and the date will move with it. The privacy label attached to the build on your device remains the statement shown for that exact version.</p>
+                </section>
+
+                <section id="contact">
+                    <h2>How to write</h2>
+                    <p>Questions about this policy can go through the support route on the App Store product page for <a href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4">ButterChurnPuzzle</a>. Say that you are writing about privacy, and name the country of the store you used. Do not include an Apple ID password or a child’s full contact details.</p>
+                    <p>There is no separate personal website and no personal inbox published on these pages.</p>
+                </section>
+            </article>
+        </div>
+
+        <div class="end">
+            <a class="back" href="index.html">Back to ButterChurnPuzzle</a>
+            <a class="btn" href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </div>
+    </div>
+
+    <footer>
+        <span>ButterChurnPuzzle</span>
+        <span>© 2026 Ahmed Saeed</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1C1814">
+    <meta name="apple-itunes-app" content="app-id=6841422899">
+    <title>ButterChurnPuzzle — Time the churn, keep the vein</title>
+    <meta name="description" content="ButterChurnPuzzle is a free casual puzzle about timing each churn, folding cream into layers, and finishing a block with a clean dark vein. For iPhone and iPad.">
+    <style>
+        :root {
+            --butter: #e6b325;
+            --butter-deep: #c48a12;
+            --foam: #fffaf1;
+            --milk: #f6edd9;
+            --cream: #f3e2bc;
+            --amber: #a86b24;
+            --wood: #6e4524;
+            --wood-deep: #3e2916;
+            --obsidian: #1c1814;
+            --vein: #2a241c;
+            --ink: #241c14;
+            --muted: #6d5a46;
+            --line: rgba(28, 24, 20, 0.14);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Segoe UI", "Gill Sans", sans-serif;
+            color: var(--ink);
+            background-color: #efe2c6;
+            background-image:
+                linear-gradient(180deg, rgba(255, 250, 241, 0.55), rgba(255, 250, 241, 0) 220px),
+                repeating-linear-gradient(
+                    180deg,
+                    #f7edd8 0 22px,
+                    #f3e4c4 22px 23px,
+                    #efe0b8 23px 52px,
+                    #e7d3a2 52px 53px
+                );
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        ::selection { background: var(--butter); color: var(--obsidian); }
+
+        img, svg { display: block; max-width: 100%; }
+
+        a { color: var(--wood); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--butter);
+            color: var(--obsidian);
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(28, 24, 20, 0.96);
+            border-bottom: 1px solid rgba(230, 179, 37, 0.55);
+        }
+
+        .nav {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foam);
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            min-width: 0;
+        }
+
+        .brand svg { width: 42px; height: 42px; flex: 0 0 auto; }
+        .brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex: 0 0 auto;
+        }
+
+        .nav-links a { color: #f3e6c8; text-decoration: none; }
+        .nav-links a:hover { color: var(--butter); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 0;
+            background: var(--butter);
+            color: var(--obsidian);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .btn:hover { background: #f0c44a; }
+        .btn-dark {
+            background: var(--obsidian);
+            color: var(--foam);
+        }
+        .btn-dark:hover { background: #322c26; }
+
+        .nav .btn { padding: 8px 14px; font-size: 0.88rem; }
+
+        .hero { padding: 42px 22px 18px; }
+
+        .hero-grid {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-grid > *,
+        .steps > *,
+        .split > *,
+        .facts > * { min-width: 0; }
+
+        .kicker {
+            display: inline-block;
+            color: var(--amber);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3 {
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.08;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+            color: var(--obsidian);
+            max-width: 12ch;
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            max-width: 38rem;
+            font-size: 1.12rem;
+            color: var(--wood-deep);
+            margin-bottom: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .text-link {
+            color: var(--obsidian);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid var(--obsidian);
+            padding-bottom: 1px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+        .pills li {
+            background: rgba(255, 250, 241, 0.72);
+            border: 1px solid rgba(28, 24, 20, 0.16);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .stage {
+            background: var(--foam);
+            border-radius: 28px;
+            box-shadow: 0 24px 50px rgba(62, 41, 22, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+        }
+
+        .stage svg { width: 100%; height: auto; }
+
+        .caption {
+            max-width: 1080px;
+            margin: 10px auto 0;
+            padding: 0 22px;
+            text-align: right;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        main { max-width: 1080px; margin: 0 auto; padding: 18px 22px 72px; }
+
+        section { margin-top: 34px; }
+
+        .slab {
+            display: grid;
+            grid-template-columns: 1.1fr 1.1fr 0.55fr 1.2fr 0.9fr;
+            height: 18px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 8px 0 6px;
+            border: 1px solid rgba(28, 24, 20, 0.18);
+        }
+
+        .slab i { display: block; background: #f6e2ae; }
+        .slab i:nth-child(2) { background: #fff6df; }
+        .slab i:nth-child(3) { background: var(--vein); }
+        .slab i:nth-child(4) { background: #e8c56a; }
+        .slab i:nth-child(5) { background: #f3d48a; }
+
+        .section-head { max-width: 38rem; margin: 18px 0 18px; }
+        .section-head p { color: var(--muted); margin-top: 8px; }
+
+        h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .step {
+            background: var(--foam);
+            border-radius: 22px;
+            padding: 20px 18px 18px;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+            box-shadow: 0 10px 24px rgba(62, 41, 22, 0.05);
+        }
+
+        .step em {
+            display: block;
+            font-family: "Iowan Old Style", Palatino, Georgia, serif;
+            font-style: normal;
+            font-size: 1.7rem;
+            color: var(--butter-deep);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .step h3 { font-size: 1.45rem; margin-bottom: 8px; }
+        .step p { color: var(--muted); }
+
+        .split {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: var(--obsidian);
+            color: var(--foam);
+            border-radius: 28px;
+            padding: 28px 26px;
+        }
+
+        .panel .kicker { color: var(--butter); }
+        .panel h2 { color: var(--foam); max-width: 14ch; }
+        .panel p { color: #e7dcc6; margin-top: 12px; }
+
+        .layers {
+            background: var(--foam);
+            border-radius: 28px;
+            padding: 22px;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+            display: grid;
+            gap: 8px;
+            align-content: center;
+        }
+
+        .band {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 12px;
+            align-items: center;
+            min-height: 54px;
+            border-radius: 14px;
+            padding: 8px 12px;
+            background: var(--milk);
+        }
+
+        .band b { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .band span { color: var(--muted); font-size: 0.95rem; }
+        .band.dark { background: var(--vein); color: var(--foam); }
+        .band.dark span { color: #e6d8c2; }
+        .band.gold { background: #f0cb6e; }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .facts h2 { margin-bottom: 8px; }
+        .facts .intro { color: var(--muted); margin-bottom: 16px; max-width: 40rem; }
+
+        .specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .spec {
+            background: rgba(255, 250, 241, 0.8);
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+        }
+
+        .spec dt {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 3px;
+        }
+
+        .spec dd { font-weight: 700; }
+
+        .note {
+            background: var(--foam);
+            border-radius: 28px;
+            padding: 26px 24px;
+            border: 1px solid rgba(28, 24, 20, 0.08);
+        }
+
+        .note p { color: var(--muted); margin-top: 10px; }
+        .note a { font-weight: 700; }
+
+        .close {
+            margin-top: 28px;
+            background: var(--wood-deep);
+            color: var(--foam);
+            border-radius: 28px;
+            padding: 28px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .close h2 { color: var(--butter); max-width: 16ch; }
+        .close p { color: #f0e4cf; margin-top: 8px; max-width: 36rem; }
+
+        footer {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 4px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+        footer a:hover { border-bottom-color: var(--ink); }
+
+        .dasher { transform-box: fill-box; transform-origin: 50% 0; animation: press 2.6s ease-in-out infinite; }
+
+        @keyframes press {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(12px); }
+        }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--butter);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .split, .facts { grid-template-columns: minmax(0, 1fr); }
+            .steps { grid-template-columns: 1fr; }
+            .caption { text-align: left; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links .quiet { display: none; }
+            .hero, .nav, main, footer, .caption { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.92rem; gap: 8px; flex: 1 1 auto; }
+            .brand svg { width: 36px; height: 36px; }
+            .nav .btn { padding: 7px 10px; font-size: 0.8rem; }
+            h1 { font-size: 2.45rem; }
+            .close { flex-direction: column; align-items: flex-start; }
+            .panel, .note, .step, .layers { padding: 18px 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .dasher { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#1C1814"/>
+                    <rect x="29" y="7" width="6" height="18" rx="2" fill="#F3D78A"/>
+                    <rect x="24" y="5" width="16" height="6" rx="2" fill="#E6B325"/>
+                    <path d="M16 26h32l-3 20a10 10 0 0 1-10 8H29a10 10 0 0 1-10-8z" fill="#C9842A"/>
+                    <path d="M20 36h24" stroke="#3E2916" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                    <path d="M22 44c6 4 12-4 20 1" fill="none" stroke="#1C1814" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>ButterChurnPuzzle</span>
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#craft">The craft</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <p class="kicker">Casual puzzle</p>
+                <h1>Time the churn. Keep the vein.</h1>
+                <p class="lede">ButterChurnPuzzle is a free puzzle about cream, timing, and layers. Each stroke has to meet the batch at the right moment. Fold the cream, stack the strata, and finish a block whose dark vein shows the work held. A mistimed stroke can spoil what you have already built.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="text-link" href="privacy.html">Privacy Policy</a>
+                </div>
+                <ul class="pills">
+                    <li>Free</li>
+                    <li>Casual</li>
+                    <li>Ages 4+</li>
+                    <li>English</li>
+                    <li>iPhone &amp; iPad</li>
+                    <li>Contains ads</li>
+                </ul>
+            </div>
+            <figure class="stage">
+                <svg viewBox="0 0 440 520" role="img" aria-label="A wooden churn beside a cut block of butter. Pale layers stack around one dark vein.">
+                    <rect width="440" height="520" fill="#FFF9F0"/>
+                    <text x="36" y="48" fill="#A86B24" font-family="Avenir Next, Gill Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="2">CROSS SECTION</text>
+                    <rect x="36" y="68" width="250" height="360" rx="26" fill="#F6E2AE" stroke="#1C1814" stroke-width="3"/>
+                    <rect x="54" y="90" width="214" height="58" rx="12" fill="#FFF6DE"/>
+                    <rect x="54" y="158" width="214" height="52" rx="12" fill="#F8E7B8"/>
+                    <path d="M54 228c36 16 70-18 108 4 30 16 62 2 106-8v36c-36 14-62 22-104 4-34-14-70 10-110 6z" fill="#2A241C"/>
+                    <rect x="54" y="276" width="214" height="58" rx="12" fill="#E8C56A"/>
+                    <rect x="54" y="344" width="214" height="60" rx="12" fill="#F3D48A"/>
+                    <g class="dasher">
+                        <rect x="292" y="36" width="16" height="250" rx="6" fill="#6E4524"/>
+                        <rect x="276" y="28" width="48" height="16" rx="5" fill="#C9842A" stroke="#1C1814" stroke-width="2"/>
+                        <rect x="262" y="268" width="76" height="18" rx="6" fill="#3E2916"/>
+                        <path d="M270 286h60l-8 28h-44z" fill="#8C5A32" stroke="#1C1814" stroke-width="2"/>
+                    </g>
+                    <rect x="36" y="448" width="368" height="40" rx="12" fill="#1C1814"/>
+                    <text x="52" y="473" fill="#E6B325" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="18">The vein is the line you protect.</text>
+                </svg>
+            </figure>
+        </div>
+    </section>
+    <p class="caption">Cream, fold, and a dark vein through the finished block.</p>
+
+    <main id="content">
+        <div class="slab" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <section id="craft">
+            <div class="section-head">
+                <h2>Three motions make a block.</h2>
+                <p>The App Store description is about precise churning, architectural folding, and stratification. In plain words, the puzzle is timing, folds, and layers. The finished piece is butter with a vein running through it.</p>
+            </div>
+            <div class="steps">
+                <article class="step">
+                    <em>01</em>
+                    <h3>Churn</h3>
+                    <p>The stroke is timed. The listing calls it precise temporal action: the paddle meets the cream when the batch can still take the hit. Rush it, and the structure does not set.</p>
+                </article>
+                <article class="step">
+                    <em>02</em>
+                    <h3>Fold</h3>
+                    <p>Folding gives the cream an architecture. Each fold has to sit against the one before it. The puzzle is the order of those moves, not a pile of extra decoration.</p>
+                </article>
+                <article class="step">
+                    <em>03</em>
+                    <h3>Vein</h3>
+                    <p>Layers stack under the surface. A clean dark vein means the strata held. The listing is blunt about mistakes: a serious miss ruins the work already compounded.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="split" id="read">
+            <div class="panel">
+                <p class="kicker">How a batch reads</p>
+                <h2>The block shows the path you took.</h2>
+                <p>ButterChurnPuzzle treats dairy as a puzzle material. Cream starts loose. Churning and folding turn it into something that can hold a line. The store text calls the result a veined masterpiece and the dark marking an obsidian vein. On this page, that is the picture of a solved batch: pale layers, one dark line, nothing smeared.</p>
+                <p>It is a casual game, rated 4+, in English, and free to download. The listing also says it contains advertising. The privacy policy explains the usage data and advertising data named on the App Store label.</p>
+            </div>
+            <div class="layers" aria-label="Layers in a finished block">
+                <div class="band"><b>Cream</b><span>The soft start of the batch.</span></div>
+                <div class="band"><b>Fold</b><span>A turn that gives the cream an edge.</span></div>
+                <div class="band dark"><b>Vein</b><span>The dark line a clean stack leaves behind.</span></div>
+                <div class="band gold"><b>Set</b><span>The block holds, or the batch is lost.</span></div>
+                <div class="band"><b>Next</b><span>Another layer, with the last one still true.</span></div>
+            </div>
+        </section>
+
+        <section class="facts" id="shelf">
+            <div>
+                <h2>On the App Store.</h2>
+                <p class="intro">Facts below are taken from the ButterChurnPuzzle listing. The page is in English because the game’s listed language is English.</p>
+                <dl class="specs">
+                    <div class="spec"><dt>Price</dt><dd>Free</dd></div>
+                    <div class="spec"><dt>Category</dt><dd>Casual</dd></div>
+                    <div class="spec"><dt>Age</dt><dd>4+</dd></div>
+                    <div class="spec"><dt>Language</dt><dd>English</dd></div>
+                    <div class="spec"><dt>Size</dt><dd>160.8 MB</dd></div>
+                    <div class="spec"><dt>Requires</dt><dd>iOS 15.0 or later</dd></div>
+                    <div class="spec"><dt>Devices</dt><dd>iPhone and iPad</dd></div>
+                    <div class="spec"><dt>Advertising</dt><dd>Contains ads</dd></div>
+                </dl>
+            </div>
+            <article class="note">
+                <h2>Also listed.</h2>
+                <p>The compatibility list also names iPod touch, Mac with Apple silicon on macOS 12 or later, and Apple Vision. The store page says the app is designed for iPad and is not verified for macOS.</p>
+                <p>Apple’s privacy section for this title says usage data may be used to track you, and that usage data and advertising data may be linked to you for third-party advertising. Apple presents that as the developer’s indication. Read the <a href="privacy.html">privacy policy</a> before you play, especially if a child uses the device.</p>
+            </article>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>The next stroke still has to land.</h2>
+                <p>Open the churn, keep the layers true, and leave a vein you can read.</p>
+            </div>
+            <a class="btn" href="https://apps.apple.com/us/app/butterchurnpuzzle/id6841422899?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <span>ButterChurnPuzzle</span>
+        <span>© 2026 Ahmed Saeed</span>
+        <a href="privacy.html">Privacy Policy</a>
+    </footer>
+</body>
+</html>
